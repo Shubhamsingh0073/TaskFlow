@@ -1,0 +1,25 @@
+import mongoose, { Schema } from "mongoose";
+
+
+const projectSchema = new Schema({
+    title:{
+        type:String,
+        required:true
+    },
+    description:{
+        type:String,
+        required:true
+    },
+    ownerId:{
+        type:Schema.Types.ObjectId,
+        ref:"users",
+        required:true
+    },
+    status:{
+        type:String,
+        enum:["draft","active","paused","In preview","completed","closed"],
+        required:true
+    },
+},{timestamps:true})
+
+export const projects = mongoose.model("projects",projectSchema)
