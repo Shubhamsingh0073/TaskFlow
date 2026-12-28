@@ -77,7 +77,7 @@ export default function MyTasks() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tasks..."
-            className="w-full rounded-xl border-slate-200 bg-white pl-10 text-sm"
+            className="w-1/2 h-10 rounded-xl border-slate-200 bg-gray-200 pl-10 text-sm"
           />
         </div>
 

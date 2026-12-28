@@ -9,7 +9,7 @@ export const verifyJWT = asyncHandler(async(req,res,next)=>{
         const token = req.cookies?.accessToken || req.header("Authorization")?.replace("Bearer","").trim()
 
         if (!token) {
-            throw new apiErrors(404,"Unauthorised request")
+            throw new apiErrors(404,"Unauthorised request!! please login")
         }
 
         const decodeToken = jwt.verify(token,process.env.ACCESS_TOKEN_SECRET)
@@ -17,14 +17,14 @@ export const verifyJWT = asyncHandler(async(req,res,next)=>{
         const user = await users.findById(decodeToken._id).select("-password")
 
         if(!user){
-            throw new apiErrors(404,"Invalid access  token")
+            throw new apiErrors(404,"Invalid access token")
         }
 
         req.user=user
         next()
 
     } catch (error) {
-        throw new apiErrors(404,"Invalid access token",error)
+        throw new apiErrors(404,"Invalid access token")
     }
 })
 

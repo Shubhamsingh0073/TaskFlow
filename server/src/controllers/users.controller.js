@@ -100,10 +100,8 @@ const loginUser = asyncHandler(async(req,res)=>{
     .cookie("accessToken",accessToken,options)
     .cookie("refreshToken",refreshToken,options)
     .json(
-        new apiResponse(200,"","User logged in successfully")
+        new apiResponse(200,"User logged in successfully")
     )
-
-
 })
 
 const logoutUser = asyncHandler(async(req,res)=>{
@@ -173,8 +171,26 @@ const refreshAccessToken = asyncHandler(async(req,res)=>{
 
 })
 
+const currentUser = asyncHandler(async(req,res)=>{
+    const user = await users.findById(req.user._id).select("-password -refreshToken")
+    if(!user){
+        throw new apiErrors(404,"error fetching user details")
+    }
+
+    const options = {
+            httponly:true,
+            secure:true
+        }
+    
+    return res
+    .status(200)
+    .json(new apiResponse(200,user))
+
+})
+
 export { registerUser,
     loginUser,
     logoutUser,
-    refreshAccessToken
+    refreshAccessToken,
+    currentUser
 }

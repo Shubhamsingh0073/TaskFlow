@@ -4,7 +4,7 @@ import { apiErrors } from "../utils/apiErrors.js";
 import { apiResponse } from "../utils/apiResponse.js";
 
 const createProject = asyncHandler(async (req, res) => {
-  const { title, description, status } = req.body;
+  const { title, description, status, deadline,teammates = [] } = req.body;
 
   // Validate project title
   if (!title || !description) {
@@ -17,6 +17,7 @@ const createProject = asyncHandler(async (req, res) => {
     description,
     ownerId: req.user._id,
     status,
+    deadline,
   });
   console.log("project created successfully");
 

@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-
+import ProtectedRoute from "../routes/ProtectedRoute";
 import MainLayout from "../components/layout/MainLayout";
 import Dashboard from "../pages/Dashboard";
 import Projects from "../pages/Projects";
@@ -19,6 +19,7 @@ export default function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
+      <Route element ={<ProtectedRoute/>}>
       <Route element={<MainLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/projects" element={<Projects />} />
@@ -29,9 +30,10 @@ export default function AppRoutes() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
+      </Route>
 
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<Navigate to="/login"/>} />
+      <Route path="*" element={<Navigate to="/login"  />} />
     </Routes>
   );
 }

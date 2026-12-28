@@ -9,6 +9,7 @@ import {
   Settings,
   Plus,
 } from "lucide-react";
+import { useAuth } from "../../hooks/useAuth";
 
 const items = [
   ["Dashboard", "/dashboard", LayoutDashboard],
@@ -21,6 +22,7 @@ const items = [
 ];
 
 export default function Sidebar() {
+  const {logout}= useAuth();
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-[#0F172A] px-4 py-5 text-white lg:flex">
       <div className="mb-8 flex items-center gap-3 px-3">
@@ -58,17 +60,9 @@ export default function Sidebar() {
         Create New
       </button>
 
-      <div className="mt-auto rounded-xl bg-slate-800/70 p-3">
-        <div className="flex items-center gap-3">
-          <div className="grid size-9 place-items-center rounded-full bg-indigo-400 text-sm font-bold">
-            AM
-          </div>
-          <div>
-            <p className="text-sm font-semibold">Alex Morgan</p>
-            <p className="text-xs text-slate-400">Product Lead</p>
-          </div>
-        </div>
-      </div>
+      
+      <button className="mt-auto bg-red-700 p-3 cursor-pointer p-2 text-xl text-white font-bold rounded-2xl" 
+      onClick={logout}>Logout</button>
     </aside>
   );
 }

@@ -10,9 +10,10 @@ export default function Register() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    fullName: "",
+    fullname: "",
     email: "",
     password: "",
+    username:""
   });
 
   const [error, setError] = useState("");
@@ -28,7 +29,7 @@ export default function Register() {
     setLoading(true);
 
     try {
-      await axios.post(`${API_URL}/register`, form, {
+      await axios.post(`${API_URL}/auth/register`, form, {
         withCredentials: true,
       });
 
@@ -63,10 +64,24 @@ export default function Register() {
             <div className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 px-4">
               <User size={18} className="text-slate-400" />
               <input
-                name="fullName"
-                value={form.fullName}
+                name="fullname"
+                value={form.fullname}
                 onChange={handleChange}
                 placeholder="Your name"
+                required
+                className="w-full bg-transparent py-3 text-white outline-none"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="mb-2 block text-sm text-slate-300">Username</label>
+            <div className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 px-4">
+              <User size={18} className="text-slate-400" />
+              <input
+                name="username"
+                value={form.username}
+                onChange={handleChange}
+                placeholder="Your username"
                 required
                 className="w-full bg-transparent py-3 text-white outline-none"
               />
