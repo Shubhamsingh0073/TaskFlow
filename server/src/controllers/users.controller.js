@@ -26,7 +26,7 @@ const generateAccessAndRefreshToken=async(userId)=>{
 }
 
 const registerUser = asyncHandler(async(req,res)=>{
-    const {fullname,username,email,password}=req.body
+    const {fullname,username,email,password,role}=req.body
 
     if (
         [fullname,email,username,password].some((field)=>{
@@ -48,7 +48,8 @@ const registerUser = asyncHandler(async(req,res)=>{
         fullname,
         email,
         username:username?.toLowerCase(),
-        password
+        password,
+        // role
     })
 
     console.log("User registered successfully");

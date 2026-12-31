@@ -1,6 +1,9 @@
-import { FolderPlus, Clock3, CheckCircle2, AlertTriangle } from "lucide-react";
+import { FolderPlus, Clock3, CheckCircle2, AlertTriangle,Plus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { useProjects } from "../context/ProjectContext"; // 1. Import your context hook
+// import CreateProjectModal from "../components/projects/CreateProjectModal";
+import CreateProjectModal from "../components/workspace/CreateWorkspaceModal";
+import { useState } from "react";
 
 const tasks = [
   [
@@ -44,9 +47,14 @@ const pill = {
 };
 
 export default function Dashboard() {
+  const [isCreateProjectOpen,setIsCreateProjectOpen]=useState(false)
   const { user } = useAuth();
   // 2. Pull live projects and loading state from ProjectContext
   const { projects, loading } = useProjects();
+
+  const handleCreateWorkspace = () => {
+    setIsCreateProjectOpen(false);
+  };
 
   return (
     <div className="space-y-8">
@@ -54,14 +62,27 @@ export default function Dashboard() {
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
-            Good morning, {user?.fullname}
+            Welcome back, {user?.fullname} !!
             <span className="text-indigo-500"> ✦</span>
           </h1>
 
           <p className="mt-2 text-slate-500">
-            Here's what's happening with your projects today.
+            Here's what's happening with your workspace today.
           </p>
         </div>
+        <button
+                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                  onClick={() => setIsCreateProjectOpen(true)}
+                >
+                  <Plus size={18} />
+                  Create new Workspace
+                </button>
+        
+                <CreateProjectModal
+                  open={isCreateProjectOpen}
+                  onClose={() => setIsCreateProjectOpen(false)}
+                  onCreate={handleCreateWorkspace}
+                />
       </section>
 
       {/* Statistics */}

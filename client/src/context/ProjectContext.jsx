@@ -20,7 +20,7 @@ if (!user) {
       try {
         setLoading(true);
         const response = await axios.get(
-          "http://localhost:8000/api/v1/projects/all-projects",
+          `${import.meta.env.VITE_API_URL}projects/all-projects`,
           {
             withCredentials: true, // Keeps your auth cookies working
           },

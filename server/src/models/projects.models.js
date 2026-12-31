@@ -4,7 +4,8 @@ import mongoose, { Schema } from "mongoose";
 const projectSchema = new Schema({
     title:{
         type:String,
-        required:true
+        required:true,
+        index:true
     },
     description:{
         type:String,

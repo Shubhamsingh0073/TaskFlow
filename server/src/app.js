@@ -28,5 +28,10 @@ import projectsRouter from './routes/projects.routes.js'
 
 app.use("/api/v1/projects",projectsRouter)
 
+// workspace Routes
+import workspaceRouter from './routes/workspace.routes.js'
+
+app.use("/api/v1/workspace",workspaceRouter)
+
 
 export default app

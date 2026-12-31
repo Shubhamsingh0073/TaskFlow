@@ -21,6 +21,11 @@ const userSchema = new Schema({
         type:String,
         required:true
     },
+        // role:{
+        //     type:String,
+        //     enum:["admin","manager","developer","QA","DevOps"],
+        //     required:true
+        // },
     refreshToken:{
         type:String
     }

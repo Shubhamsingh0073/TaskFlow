@@ -44,9 +44,16 @@ const getAllProjects = asyncHandler(async(req,res)=>{
         )
     )
 
+});
+
+const modifyProjectdetails = asyncHandler(async(req,res)=>{
+  const {title,description,status,deadline,teammates =[]} = req.body
+  
+  
 })
 
 export { 
     createProject,
-    getAllProjects
+    getAllProjects,
+    modifyProjectdetails
  };

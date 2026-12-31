@@ -82,10 +82,12 @@ export default function Projects() {
         >
           {[
             "All Statuses",
-            "In Progress",
-            "On Track",
-            "At Risk",
+            "Draft",
+            "Active",
+            "Paused",
+            "In-Progress",
             "Completed",
+            "Closed",
           ].map((s) => (
             <option key={s}>{s}</option>
           ))}
